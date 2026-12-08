@@ -6,13 +6,13 @@ The mount clamps onto a 16 mm carbon-fibre tube arm and holds a brushless motor.
 
 ## Status
 
-Just started. Next: pick a real motor and work out the loads.
+Version 1 is modelled. Next: stress analysis of version 1. The motor and loads are in [loads.md](loads.md).
 
 ## Versions
 
 | Version | Mass | Lowest safety factor | What changed |
 |---|---|---|---|
-| | | | |
+| 1 | 96.7 g | not yet checked | Starting point: a solid 6 mm plate and a solid clamp block |
 
 ## Not covered
 
