@@ -57,6 +57,12 @@ Version 4 results (0.8 mm mesh for thrust, 1.2 mm for the others):
 
 The CNC check passes with warnings about the fillet along the sides of the block, which would need a long, thin tool if cut from below. Cut from the side, in the same setup as the side pockets, it is only about 3.5 mm deep.
 
+## SolidWorks model
+
+[solidworks/mount-v4.SLDPRT](solidworks/mount-v4.SLDPRT) is version 4 rebuilt in SolidWorks 2027 as a feature tree: plate, clamp block, bore, slit, clamp screw holes, motor holes, joint fillet and side pockets. With the 6061-T6 material assigned it weighs 53.53 g, the same as the original model.
+
+![Version 4 in SolidWorks](images/solidworks-v4.png)
+
 ## Not covered
 
 Vibration, fatigue, crash impacts and physical testing are outside this study.
