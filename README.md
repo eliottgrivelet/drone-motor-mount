@@ -6,7 +6,7 @@ The mount clamps onto a 16 mm carbon-fibre tube arm and holds a brushless motor.
 
 ## Status
 
-Version 2 is modelled and checked: 36 % lighter than version 1 and still far above the safety factor of 2. Next: version 3. The motor and loads are in [loads.md](loads.md).
+Version 3 is modelled and checked: 43 % lighter than version 1 and still far above the safety factor of 2. The motor and loads are in [loads.md](loads.md).
 
 ## Versions
 
@@ -14,6 +14,7 @@ Version 2 is modelled and checked: 36 % lighter than version 1 and still far abo
 |---|---|---|---|
 | 1 | 96.7 g | 67.6 (thrust) | Starting point: a solid 6 mm plate and a solid clamp block |
 | 2 | 62.2 g | 19.2 (thrust) | Plate 6 → 3 mm, outline trimmed to a disc round the motor tapering to the clamp |
+| 3 | 55.4 g | 18.8 (thrust) | 2.5 mm pocket in each side of the clamp block; block corners rounded to match the plate |
 
 ## Not covered
 

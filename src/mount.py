@@ -21,7 +21,7 @@ TUBE_OD = 16.0
 
 
 def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.5,
-             outline="rect", disc_d=44.0):
+             outline="rect", disc_d=44.0, side_pocket=0.0, round_block=False):
     """Version 1: a flat plate with a solid clamp block under its back half. Deliberately chunky.
 
     The motor sits on the front of the plate, with nothing under it, so its four screws
@@ -52,7 +52,20 @@ def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.
     # Clamp block under the back of the plate
     block = bd.Pos(block_x, 0, -plate_t) * bd.Box(
         clamp_len, block_w, block_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+    if round_block:
+        # Round its vertical corners to match the plate's, so nothing sticks out
+        block = block.fillet(3.0, block.edges().filter_by(bd.Axis.Z))
     body = top + block
+
+    # Side pockets: a shallow pocket in each side face of the block, leaving a
+    # 3 mm frame at the front and back and the screw ears under the tube solid
+    if side_pocket > 0:
+        p_top = -plate_t - 1.5
+        p_bottom = tube_z - bore_r
+        for s in (1, -1):
+            pocket = bd.Box(clamp_len - 6, side_pocket * 2, p_top - p_bottom)
+            pocket = pocket.fillet(3.0, pocket.edges().filter_by(bd.Axis.Y))
+            body -= bd.Pos(block_x, s * block_w / 2, (p_top + p_bottom) / 2) * pocket
 
     # Tube bore along X, and the slit from the bore down through the ears
     bore = bd.Pos(block_x, 0, tube_z) * bd.Rot(0, 90, 0) * bd.Cylinder(bore_r, clamp_len + 2)
@@ -91,6 +104,13 @@ def mount_v2_model():
     return mount_v1(plate_t=3.0, outline="round")
 
 
+@model
+def mount_v3_model():
+    """Version 3: version 2 plus a 2.5 mm pocket in each side of the clamp block."""
+    return mount_v1(plate_t=3.0, outline="round", side_pocket=2.5, round_block=True)
+
+
 if __name__ == "__main__":
     mount_v1_model()
     mount_v2_model()
+    mount_v3_model()
