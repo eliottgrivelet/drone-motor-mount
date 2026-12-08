@@ -1,12 +1,14 @@
 # Drone motor mount
 
+![The final mount (version 4) on its carbon tube](images/render-v4.png)
+
 Making a clamp-on motor mount for a quadcopter as light as possible without it failing.
 
 The mount clamps onto a 16 mm carbon-fibre tube arm and holds a brushless motor. It's machined aluminium (6061-T6). Each version gets checked with stress analysis (FEA) under three loads: full thrust, motor torque and a hard landing. A version passes if it keeps a safety factor of at least 2 against yield in all three. Then I take material out where the stress is low and check again.
 
 ## Status
 
-Version 4 is the final design: 53.5 g, 45 % lighter than version 1, with a safety factor of 10.3 and 0.12 mm of deflection at full thrust. Next: engineering drawing and renders. The motor and loads are in [loads.md](loads.md).
+Version 4 is the final design: 53.5 g, 45 % lighter than version 1, with a safety factor of 10.3 and 0.12 mm of deflection at full thrust. Its engineering drawing is in [drawings/mount-v4.pdf](drawings/mount-v4.pdf). The motor and loads are in [loads.md](loads.md).
 
 ## Versions
 

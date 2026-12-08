@@ -10,3 +10,5 @@ fea/**/result.vtu
 fea/**/result.glb
 fea/**/ccx.*
 fea/**/*.log
+renders/*.glb
+renders/*.png
