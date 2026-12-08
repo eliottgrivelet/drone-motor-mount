@@ -1,0 +1,37 @@
+{
+  "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 276,
+    "density_t_per_mm3": 2.7e-9
+  },
+  "margin": 2,
+  "fixtures": [
+    {
+      "faces": [
+        "mount/f:mount_v1.body_lnagbi~9c664cc5a887"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "mount/f:mount_v1.body_hebenk~51a65e5301b1",
+        "mount/f:mount_v1.body_hebenk2~9d4b7a587706",
+        "mount/f:mount_v1.body_hebenk3~a5dc5a9e88a0",
+        "mount/f:mount_v1.body_hebenk4~cf912b777121"
+      ],
+      "type": "force",
+      "vector_N": [
+        0,
+        0,
+        35.3
+      ]
+    }
+  ],
+  "mesh": {
+    "size_mm": 0.8
+  }
+}

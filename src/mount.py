@@ -21,7 +21,7 @@ TUBE_OD = 16.0
 
 
 def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.5,
-             outline="rect", disc_d=44.0, side_pocket=0.0, round_block=False):
+             outline="rect", disc_d=44.0, side_pocket=0.0, round_block=False, joint_fillet=0.0):
     """Version 1: a flat plate with a solid clamp block under its back half. Deliberately chunky.
 
     The motor sits on the front of the plate, with nothing under it, so its four screws
@@ -45,7 +45,8 @@ def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.
         # Plate: a disc just bigger than the motor, narrowing smoothly to the
         # clamp block's width behind it (the hull of the two shapes)
         disc = bd.Circle(disc_d / 2)
-        tail = bd.Pos(block_x, 0) * bd.RectangleRounded(clamp_len, block_w, 3.0)
+        m = joint_fillet + 0.5 if joint_fillet > 0 else 0.0   # overhang, so the fillet has room all the way round
+        tail = bd.Pos(block_x, 0) * bd.RectangleRounded(clamp_len + 2 * m, block_w + 2 * m, 3.0 + m)
         outline_2d = bd.make_hull((disc + tail).edges())
         top = bd.extrude(bd.Pos(0, 0, -plate_t) * outline_2d, plate_t)
 
@@ -55,12 +56,22 @@ def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.
     if round_block:
         # Round its vertical corners to match the plate's, so nothing sticks out
         block = block.fillet(3.0, block.edges().filter_by(bd.Axis.Z))
-    body = top + block
+    body = (top + block).clean()
+
+    # Fillet the inside corner where the underside of the plate meets the block.
+    # A sharp corner there is where the stress peaks (and where FEA can't settle on a value).
+    if joint_fillet > 0:
+        z = -plate_t
+        x0, x1 = block_x - clamp_len / 2, block_x + clamp_len / 2
+        joint = [e for e in body.edges()
+                 if all(abs(v.Z - z) < 1e-6 and x0 - 0.01 <= v.X <= x1 + 0.01 and abs(v.Y) <= block_w / 2 + 0.01
+                        for v in (e @ 0, e @ 0.5, e @ 1))]
+        body = body.fillet(joint_fillet, joint)
 
     # Side pockets: a shallow pocket in each side face of the block, leaving a
     # 3 mm frame at the front and back and the screw ears under the tube solid
     if side_pocket > 0:
-        p_top = -plate_t - 1.5
+        p_top = -plate_t - max(1.5, joint_fillet + 1.0)
         p_bottom = tube_z - bore_r
         for s in (1, -1):
             pocket = bd.Box(clamp_len - 6, side_pocket * 2, p_top - p_bottom)
@@ -110,7 +121,14 @@ def mount_v3_model():
     return mount_v1(plate_t=3.0, outline="round", side_pocket=2.5, round_block=True)
 
 
+@model
+def mount_v4_model():
+    """Version 4 (final): version 3 with a 2.5 mm plate and a 1.5 mm fillet where the plate meets the block."""
+    return mount_v1(plate_t=2.5, outline="round", side_pocket=2.5, round_block=True, joint_fillet=1.5)
+
+
 if __name__ == "__main__":
     mount_v1_model()
     mount_v2_model()
     mount_v3_model()
+    mount_v4_model()

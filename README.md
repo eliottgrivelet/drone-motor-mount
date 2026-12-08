@@ -6,7 +6,7 @@ The mount clamps onto a 16 mm carbon-fibre tube arm and holds a brushless motor.
 
 ## Status
 
-Version 3 is modelled and checked: 43 % lighter than version 1 and still far above the safety factor of 2. The motor and loads are in [loads.md](loads.md).
+Version 4 is the final design: 53.5 g, 45 % lighter than version 1, with a safety factor of 10.3 and 0.12 mm of deflection at full thrust. Next: engineering drawing and renders. The motor and loads are in [loads.md](loads.md).
 
 ## Versions
 
@@ -15,6 +15,7 @@ Version 3 is modelled and checked: 43 % lighter than version 1 and still far abo
 | 1 | 96.7 g | 67.6 (thrust) | Starting point: a solid 6 mm plate and a solid clamp block |
 | 2 | 62.2 g | 19.2 (thrust) | Plate 6 → 3 mm, outline trimmed to a disc round the motor tapering to the clamp |
 | 3 | 55.4 g | 18.8 (thrust) | 2.5 mm pocket in each side of the clamp block; block corners rounded to match the plate |
+| **4 (final)** | **53.5 g** | **10.3 (thrust)** | Plate 3 → 2.5 mm (picked from the sweep), 1.5 mm fillet where the plate meets the block |
 
 ## Plate thickness sweep
 
@@ -34,6 +35,25 @@ Version 3 with only the plate thickness changed, from 1.5 to 4 mm, under full th
 Every thickness passes on strength. Deflection rises much faster than mass falls below about 2.5 mm, so stiffness, not strength, decides how thin the plate can go.
 
 These runs use a finer mesh (1.2 mm) than the version table (2.4 mm), so the 3 mm row reads a higher peak than version 3 does. The peak sits on the sharp inside corner where the plate meets the block, and a sharp corner's stress keeps climbing as the mesh gets finer. 2 to 3 mm away from the corner both meshes agree (about 13 MPa for the 3 mm plate). The safety factors above use the corner peak, so they are on the safe side.
+
+## Version 4: checking the answer settled
+
+Versions 1 to 3 had a sharp inside corner where the plate meets the block, and the peak stress sat right on it. A sharp corner's stress keeps climbing as the mesh gets finer, so that peak was never a real number. Version 4 has a 1.5 mm fillet there, and the peak now settles:
+
+| Mesh size | Peak stress (thrust) | Change |
+|---|---|---|
+| Version 3, sharp corner: 2.4 mm → 1.2 mm | 14.7 → 19.2 MPa | +31 % |
+| Version 4, filleted: 1.2 mm → 0.8 mm | 25.7 → 26.9 MPa | +4 % |
+
+Version 4 results (0.8 mm mesh for thrust, 1.2 mm for the others):
+
+| Load case | Peak stress | Safety factor | Deflection |
+|---|---|---|---|
+| Thrust, 35.3 N up | 26.9 MPa | 10.3 | 0.12 mm |
+| Landing, 29.4 N down | 21.4 MPa | 12.9 | 0.10 mm |
+| Motor torque, 0.70 N·m | 1.4 MPa | 199 | 0.002 mm |
+
+The CNC check passes with warnings about the fillet along the sides of the block, which would need a long, thin tool if cut from below. Cut from the side, in the same setup as the side pockets, it is only about 3.5 mm deep.
 
 ## Not covered
 
