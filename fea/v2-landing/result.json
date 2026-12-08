@@ -1,0 +1,197 @@
+{
+ "ok": true,
+ "path": "C:\\Users\\eliot\\drone-motor-mount\\step\\mount-v2.step",
+ "findings": [],
+ "summary": "solved mount of mount-v2.step: peak 11.9474 MPa, safety factor 23.101",
+ "measurements": {
+  "max_von_mises_MPa": 11.9474,
+  "max_von_mises_gauss_MPa": 9.8987,
+  "max_von_mises_at_mm": [
+   -22.034,
+   8.944,
+   -3.0
+  ],
+  "yield_MPa": 276.0,
+  "max_displacement_mm": 0.063228,
+  "max_displacement_at_mm": [
+   22.0,
+   0.0,
+   0.0
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   -29.4
+  ],
+  "reaction_force_N": [
+   0.0,
+   -0.0,
+   29.4
+  ],
+  "deformation_scale": 73.0,
+  "safety_factor": 23.101,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 11.9474,
+    "limit": 276.0,
+    "unit": "MPa",
+    "ratio": 0.043288,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "mount/f:mount_v1.body_giomnk~75f5d496dbc6",
+     "at": [
+      -22.034,
+      8.944,
+      -3.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 17927,
+   "straightened": 0,
+   "nodes": 30984,
+   "dofs": 92952,
+   "size_mm": 2.3871,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 4.699,
+   "solve_s": 6.267,
+   "stress_s": 0.043
+  },
+  "study": {
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 276,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "mount/f:mount_v1.body_lnagbi~9c664cc5a887"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "mount/f:mount_v1.body_hebenk~51a65e5301b1",
+      "mount/f:mount_v1.body_hebenk2~9d4b7a587706",
+      "mount/f:mount_v1.body_hebenk3~a5dc5a9e88a0",
+      "mount/f:mount_v1.body_hebenk4~cf912b777121"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -29.4
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 2.3871
+   }
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 276.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "mount/f:mount_v1.body_lnagbi~9c664cc5a887"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     0.0,
+     -0.0,
+     29.4
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "mount/f:mount_v1.body_lnagbi~9c664cc5a887": {
+    "ref": "mount/f:mount_v1.body_lnagbi~9c664cc5a887",
+    "ordinal": 7,
+    "area": 1432.65589563336,
+    "center": [
+     -38.0,
+     1.225066055543511e-13,
+     -15.581197409770118
+    ]
+   },
+   "mount/f:mount_v1.body_hebenk~51a65e5301b1": {
+    "ref": "mount/f:mount_v1.body_hebenk~51a65e5301b1",
+    "ordinal": 31,
+    "area": 32.044245066618004,
+    "center": [
+     8.838834764832113,
+     8.838834764832,
+     -1.5
+    ]
+   },
+   "mount/f:mount_v1.body_hebenk2~9d4b7a587706": {
+    "ref": "mount/f:mount_v1.body_hebenk2~9d4b7a587706",
+    "ordinal": 29,
+    "area": 32.044245066618004,
+    "center": [
+     -8.838834764831889,
+     8.838834764832,
+     -1.5
+    ]
+   },
+   "mount/f:mount_v1.body_hebenk3~a5dc5a9e88a0": {
+    "ref": "mount/f:mount_v1.body_hebenk3~a5dc5a9e88a0",
+    "ordinal": 27,
+    "area": 32.044245066618004,
+    "center": [
+     -8.838834764831889,
+     -8.838834764832,
+     -1.5
+    ]
+   },
+   "mount/f:mount_v1.body_hebenk4~cf912b777121": {
+    "ref": "mount/f:mount_v1.body_hebenk4~cf912b777121",
+    "ordinal": 28,
+    "area": 32.044245066618004,
+    "center": [
+     8.838834764832113,
+     -8.838834764832,
+     -1.5
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "mount",
+ "written": [
+  "C:\\Users\\eliot\\drone-motor-mount\\fea\\v2-landing\\result.json",
+  "C:\\Users\\eliot\\drone-motor-mount\\fea\\v2-landing\\result.glb",
+  "C:\\Users\\eliot\\drone-motor-mount\\fea\\v2-landing\\result.vtu",
+  "C:\\Users\\eliot\\drone-motor-mount\\fea\\v2-landing\\stress.png",
+  "C:\\Users\\eliot\\drone-motor-mount\\fea\\v2-landing\\displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

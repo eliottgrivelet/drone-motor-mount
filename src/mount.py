@@ -20,7 +20,8 @@ SHAFT_CLEARANCE = 10.0
 TUBE_OD = 16.0
 
 
-def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.5):
+def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.5,
+             outline="rect", disc_d=44.0):
     """Version 1: a flat plate with a solid clamp block under its back half. Deliberately chunky.
 
     The motor sits on the front of the plate, with nothing under it, so its four screws
@@ -34,11 +35,19 @@ def mount_v1(plate=46.0, plate_t=6.0, wall=5.0, clamp_len=30.0, ear=8.0, slit=2.
     block_h = -plate_t - block_bottom
     block_x = -(plate / 2 + clamp_len / 2)       # block centre, behind the motor
 
-    # Plate: the motor square in front, running back over the clamp block
     length = plate + clamp_len
-    top = bd.Pos(plate / 2 - length / 2, 0, 0) * bd.Box(
-        length, plate, plate_t, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
-    top = top.fillet(3.0, top.edges().filter_by(bd.Axis.Z))
+    if outline == "rect":
+        # Plate: the motor square in front, running back over the clamp block
+        top = bd.Pos(plate / 2 - length / 2, 0, 0) * bd.Box(
+            length, plate, plate_t, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+        top = top.fillet(3.0, top.edges().filter_by(bd.Axis.Z))
+    else:
+        # Plate: a disc just bigger than the motor, narrowing smoothly to the
+        # clamp block's width behind it (the hull of the two shapes)
+        disc = bd.Circle(disc_d / 2)
+        tail = bd.Pos(block_x, 0) * bd.RectangleRounded(clamp_len, block_w, 3.0)
+        outline_2d = bd.make_hull((disc + tail).edges())
+        top = bd.extrude(bd.Pos(0, 0, -plate_t) * outline_2d, plate_t)
 
     # Clamp block under the back of the plate
     block = bd.Pos(block_x, 0, -plate_t) * bd.Box(
@@ -76,5 +85,12 @@ def mount_v1_model():
     return mount_v1()
 
 
+@model
+def mount_v2_model():
+    """Version 2: plate 6 -> 3 mm, and trimmed to a disc round the motor that tapers to the clamp."""
+    return mount_v1(plate_t=3.0, outline="round")
+
+
 if __name__ == "__main__":
     mount_v1_model()
+    mount_v2_model()
